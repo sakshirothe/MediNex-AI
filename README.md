@@ -1,4 +1,4 @@
-# 🩺 Diagnova AI
+# 🩺 MedNix AI
 ### An Explainable Machine Learning Framework for Multi-Disease Risk Assessment
 
 **Domain:** Artificial Intelligence | Machine Learning | Healthcare
