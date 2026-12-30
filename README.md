@@ -79,7 +79,7 @@ The system should support the following functionalities:
 
 The project uses labelled datasets for each disease.
 
-1. Chronic Kidney Disease**
+1. Chronic Kidney Disease
 
 Dataset: Chronic Kidney Disease Dataset.
 
@@ -96,7 +96,7 @@ Required parameters include:
 - Packed Cell Volume
 - Red Blood Cell Count
 
-2. Diabetes**
+2. Diabetes
 
 Dataset: Pima Indians Diabetes Dataset.
 
@@ -110,7 +110,7 @@ Required parameters include:
 - Diabetes Pedigree Function
 - Age
 
-3. Cardiovascular Disease**
+3. Cardiovascular Disease
 
 Dataset: Heart Disease Dataset.
 
