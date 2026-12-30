@@ -1,219 +1,352 @@
-![Diagnova AI poster](poster.png)
+# 🩺 Diagnova AI
+### An Explainable Machine Learning Framework for Multi-Disease Risk Assessment
 
-# Diagnova AI
+**Domain:** Artificial Intelligence | Machine Learning | Healthcare
 
-Diagnova AI is a web app that estimates the risk of **chronic kidney disease (CKD)**, **diabetes** and **heart disease** using machine learning. It also shows which values pushed the result up or down.
+**Focus Areas:** Predictive Analytics • Healthcare Intelligence • Explainable AI
 
-> **Important:** This is a research demo, not a medical diagnosis. Do not use it for emergencies or treatment decisions. Please see a qualified doctor.
+---
 
-## The problem
+## 🌟 About the Project
 
-Kidney disease, diabetes and heart disease can grow quietly, so people may notice them late. Health reports are full of numbers that are hard to understand, and many prediction tools give an answer without saying why.
+Diagnova AI is an experimental AI-powered healthcare research project focused on developing a unified framework for assessing potential risks associated with multiple chronic diseases.
 
-**Our goal:** one simple app that estimates the risk for all three and explains each result.
+The project aims to leverage machine learning algorithms to analyze clinical parameters, identify disease-related patterns, and generate preliminary risk estimates for three major health conditions:
 
-## Requirements
+- **Chronic Kidney Disease (CKD)**
+- **Diabetes Mellitus**
+- **Cardiovascular Disease (CVD)**
 
-### What the app does
-- Has a separate form for each disease
-- Shows a positive or negative prediction, the probability and a risk category
-- Explains how each value affected the result
-- Offers real sample records for testing
-- Rejects missing or wrong inputs with a clear message
-- Reports accuracy, precision, recall, F1, ROC-AUC and confusion matrix
-- Always shows a medical disclaimer
+Unlike conventional prediction systems that provide only classification results, Diagnova AI aims to incorporate explainable machine learning techniques to understand how individual clinical parameters influence model predictions.
 
-### What you need
-- Python 3.10 or newer
-- Git
-- A web browser
+The ultimate goal is to explore how predictive analytics and explainable AI can contribute to more accessible and interpretable preliminary health risk assessment.
 
-## How it works
+---
 
-1. You fill in the form.
-2. The website sends your values to the API (FastAPI).
-3. The API checks the values.
-4. The trained model (scikit-learn) calculates the risk.
-5. The website shows the result and the reasons.
+## 🎯 1. Problem Statement
 
-## How it is built
+Chronic diseases such as kidney disease, diabetes, and cardiovascular disorders are significant global healthcare challenges. These conditions can develop gradually, and their early signs may not always be easily recognized.
 
-| Step | Work | Tools |
-|---|---|---|
-| 1 | Collect the datasets | CKD ARFF file, diabetes and heart CSV files |
-| 2 | Clean and prepare the data | Pandas, NumPy |
-| 3 | Train and test one model per disease | Scikit-learn (logistic regression) |
-| 4 | Save the models | Joblib |
-| 5 | Build the API and input checks | FastAPI, Pydantic, Uvicorn |
-| 6 | Build the website | HTML, CSS, JavaScript |
-| 7 | Test the API | `test_api.py` |
-| 8 | Put it online | Vercel |
+Identifying potential health risks involves evaluating several clinical parameters, including blood glucose, blood pressure, cholesterol, serum creatinine, and other disease-specific indicators.
 
-## Project structure
+However, interpreting multiple clinical parameters together can be challenging. Additionally, many conventional machine learning prediction systems provide results without clearly explaining which factors influenced their predictions.
 
-```
-Diagnova-AI/
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── test_api.py
-│   └── models/          (ckd, cvd, diabetes .joblib + metadata)
-└── Diagnova-AI/
-    ├── disease_assessment_forms/
-    ├── prediction_results/
-    ├── model_performance/
-    ├── assessment_history/
-    ├── diagnova_dashboard/
-    ├── about_project/
-    ├── ckd_data/
-    ├── pima_preview.csv
-    └── heart_preview.csv
-```
+**The key problem is to develop an intelligent, data-driven framework capable of analyzing multiple clinical parameters, estimating potential risks associated with different chronic diseases, and providing understandable explanations for its predictions.**
 
-## Datasets
+Diagnova AI aims to address this challenge through disease-specific machine learning models integrated into a unified assessment platform.
 
-| Disease | File |
+---
+
+## 💡 2. Proposed Solution
+
+Diagnova AI proposes a multi-disease assessment framework using independently trained machine learning models.
+
+The system will analyze disease-specific clinical parameters and generate preliminary risk estimates using labelled medical datasets.
+
+The proposed framework will focus on:
+
+- **Multi-Disease Assessment:** Separate prediction models for CKD, Diabetes, and Cardiovascular Disease.
+- **Predictive Intelligence:** Machine learning-based analysis of clinical parameters.
+- **Risk Estimation:** Model-generated probabilities and risk categories.
+- **Explainable AI:** Identification of features contributing positively or negatively to predictions.
+- **Performance Evaluation:** Systematic evaluation using standard machine learning metrics.
+- **Unified Platform:** A common interface for accessing different disease assessment modules.
+
+The system is intended as an experimental research platform rather than a replacement for clinical diagnosis.
+
+---
+
+## 🎯 3. Project Objectives
+
+1. Develop independent machine learning models for multiple chronic diseases.
+2. Collect and preprocess real labelled medical datasets.
+3. Identify relevant clinical features associated with each disease.
+4. Train and evaluate suitable classification algorithms.
+5. Generate disease-specific predictions and probability estimates.
+6. Integrate explainable AI techniques for feature-level interpretation.
+7. Compare model performance using standard evaluation metrics.
+8. Develop a unified platform for multi-disease risk assessment.
+
+---
+
+## 🧬 4. Disease Modules
+
+### Module 1: Chronic Kidney Disease (CKD)
+
+**Objective:** Estimate potential CKD risk by analyzing relevant kidney-related clinical parameters.
+
+Key parameters:
+- Age
+- Blood Pressure
+- Specific Gravity
+- Albumin
+- Sugar
+- Blood Glucose
+- Blood Urea
+- Serum Creatinine
+- Hemoglobin
+- Packed Cell Volume
+- Red Blood Cell Count
+
+**Dataset:** Chronic Kidney Disease Dataset.
+
+### Module 2: Diabetes Mellitus
+
+**Objective:** Estimate potential diabetes risk using metabolic and patient-related clinical parameters.
+
+Key parameters:
+- Pregnancies
+- Glucose
+- Blood Pressure
+- Skin Thickness
+- Insulin
+- Body Mass Index (BMI)
+- Diabetes Pedigree Function
+- Age
+
+**Dataset:** Pima Indians Diabetes Dataset.
+
+### Module 3: Cardiovascular Disease (CVD)
+
+**Objective:** Estimate potential cardiovascular disease risk using relevant cardiac and clinical indicators.
+
+Key parameters:
+- Age
+- Gender
+- Chest Pain Type
+- Resting Blood Pressure
+- Cholesterol
+- Fasting Blood Sugar
+- Resting ECG
+- Maximum Heart Rate
+- Exercise-Induced Angina
+- ST Depression
+- ST Slope
+
+**Dataset:** Heart Disease Dataset.
+
+---
+
+## 📋 5. Project Requirements
+
+### A. Data Requirements
+
+- Publicly available labelled medical datasets.
+- Disease-specific clinical parameters.
+- Positive and negative outcome labels.
+- Sufficient data quality for meaningful model training and evaluation.
+- Appropriate handling of missing and inconsistent values.
+
+### B. Machine Learning Requirements
+
+- Data preprocessing and feature engineering.
+- Numerical and categorical feature handling.
+- Independent classification pipelines.
+- Model training and validation.
+- Probability estimation.
+- Model explainability.
+- Performance evaluation.
+
+### C. Functional Requirements
+
+- Separate disease assessment modules.
+- Clinical parameter input forms.
+- Input validation.
+- Positive and negative prediction outcomes.
+- Risk probability and category display.
+- Feature-level prediction explanations.
+- Model performance dashboard.
+- Sample dataset testing.
+
+### D. Technical Requirements
+
+| Component | Technology |
 |---|---|
-| CKD (11 features used) | `Diagnova-AI/ckd_data/Chronic_Kidney_Disease/chronic_kidney_disease_full.arff` |
-| Diabetes | `Diagnova-AI/pima_preview.csv` |
-| Heart disease | `Diagnova-AI/heart_preview.csv` |
+| Programming Language | Python |
+| Backend | FastAPI |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Model Storage | Joblib |
+| API Validation | Pydantic |
+| Frontend | HTML, CSS, JavaScript |
+| Deployment | Vercel |
 
-## Run it on your computer (Windows)
+---
 
-**1. Download the project.** Replace the parts in `< >` with your own details.
+## ⚙️ 6. Development Methodology
 
-```powershell
-git clone <repository-url>
-cd <repository-directory>
-```
+The project will be developed through the following phases:
 
-If you then see a `backend` folder, you are in the right place. If you only see a `Diagnova-AI` folder, run `cd Diagnova-AI` once.
+**Phase 1 – Dataset Collection and Understanding**
 
-**2. Create a virtual environment**
+- Identify suitable labelled datasets for all three diseases.
+- Study the available clinical features and target labels.
+- Analyze dataset distributions and identify missing values.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+**Phase 2 – Data Preprocessing**
 
-**3. Install the packages**
+- Clean and transform the datasets.
+- Handle missing and inconsistent values.
+- Encode categorical variables.
+- Scale numerical features where appropriate.
+- Prepare training and testing datasets.
 
-```powershell
-pip install -r backend\requirements.txt
-```
+**Phase 3 – Machine Learning Model Development**
 
-**4. Start the API** (terminal 1)
+- Develop independent models for each disease.
+- Experiment with Logistic Regression, Decision Trees, Random Forest, and Support Vector Machines.
+- Compare model performance.
+- Select appropriate models based on validation results.
 
-```powershell
-cd backend
-python -m uvicorn main:app --host 127.0.0.1 --port 8001
-```
+**Phase 4 – Explainable AI Integration**
 
-**5. Start the website** (open a second terminal in the project folder)
+- Implement feature-level prediction explanations.
+- Identify parameters contributing to positive and negative predictions.
+- Explore techniques for improving prediction interpretability.
+- Ensure explanations are not misrepresented as medical causation.
 
-```powershell
-cd Diagnova-AI
-python -m http.server 5500
-```
+**Phase 5 – Backend Development**
 
-**6. Open it in your browser**
+- Build a FastAPI-based backend.
+- Integrate trained machine learning pipelines.
+- Implement prediction endpoints.
+- Validate incoming clinical parameters.
+- Return structured prediction results.
 
-- App: http://127.0.0.1:5500/disease_assessment_forms/code.html
-- API docs: http://127.0.0.1:8001/docs
-- Health check: http://127.0.0.1:8001/health
+**Phase 6 – Frontend Development**
 
-## How to use it
+- Design a unified healthcare assessment interface.
+- Develop disease-specific input forms.
+- Display prediction outcomes and probabilities.
+- Visualize feature contributions.
+- Provide model performance information.
 
-1. Open the assessment page.
-2. Choose CKD, Diabetes or Cardiovascular Disease.
-3. Enter all values, or click **Load Sample Data**.
-4. Click the prediction button.
-5. Read the result, probability, risk category and reasons.
+**Phase 7 – Testing and Deployment**
 
-## API endpoints
+- Test individual disease prediction pipelines.
+- Validate positive and negative sample predictions.
+- Test invalid and missing inputs.
+- Evaluate system performance.
+- Deploy the integrated application.
 
-| Method | Endpoint | What it gives |
-|---|---|---|
-| GET | `/health` | Status of the API and models |
-| GET | `/models/metrics` | Scores for all models |
-| GET | `/models/metrics/{condition}` | Scores for one model |
-| GET | `/samples/{condition}` | Real positive and negative samples |
-| POST | `/predict/ckd` | Kidney disease prediction |
-| POST | `/predict/diabetes` | Diabetes prediction |
-| POST | `/predict/cardiovascular` | Heart disease prediction |
+---
 
-The `/api/v1` routes also work.
+## 🧠 7. Machine Learning and Evaluation
 
-## Example requests
+Each disease will have an independent classification pipeline because the clinical indicators and dataset characteristics differ.
 
-<details>
-<summary>CKD</summary>
+The models will be evaluated using the following metrics:
 
-```json
-{"age": 48, "blood_pressure": 70, "specific_gravity": 1.005, "albumin": 4, "sugar": 0,
- "blood_glucose": 117, "blood_urea": 56, "serum_creatinine": 3.8, "hemoglobin": 11.2,
- "packed_cell_volume": 32, "red_blood_cell_count": 3.9}
-```
-</details>
+| Evaluation Metric | Purpose |
+|---|---|
+| Accuracy | Measures overall prediction correctness |
+| Precision | Measures the reliability of positive predictions |
+| Recall | Measures the ability to identify positive cases |
+| F1-Score | Balances precision and recall |
+| ROC-AUC | Measures class discrimination |
+| Confusion Matrix | Evaluates correct and incorrect classifications |
 
-<details>
-<summary>Diabetes</summary>
+Special attention will be given to recall and false-negative performance, as missed positive cases are an important concern in medical risk assessment.
 
-```json
-{"pregnancies": 6, "glucose": 148, "blood_pressure": 72, "skin_thickness": 35,
- "insulin": 0, "bmi": 33.6, "diabetes_pedigree_function": 0.627, "age": 50}
-```
-</details>
+---
 
-<details>
-<summary>Cardiovascular disease</summary>
+## 📈 8. Expected Outcomes
 
-```json
-{"age": 63, "gender": "M", "chest_pain_type": "TA", "resting_bp": 145, "cholesterol": 233,
- "fasting_blood_sugar": 1, "resting_ecg": "Normal", "max_heart_rate": 150,
- "exercise_angina": "N", "st_depression": 2.3, "st_slope": "Down"}
-```
-</details>
+The expected outcome is an experimental multi-disease risk assessment framework capable of:
 
-## Testing
+- Analyzing clinical parameters across three disease categories.
+- Generating disease-specific machine learning predictions.
+- Providing model-estimated probabilities and risk categories.
+- Explaining predictions through feature-level contributions.
+- Comparing model performance using standard evaluation metrics.
+- Presenting results through a unified and accessible interface.
 
-From the project folder:
+The project aims to demonstrate the potential of machine learning and explainable AI in preliminary healthcare risk assessment.
 
-```powershell
-cd backend
-python test_api.py
-```
+---
 
-Expected result: `Diagnova AI endpoint tests passed`
+## 🔬 9. Future Research Scope
 
-## Understanding the explanations
+The framework can be extended through additional research directions:
 
-A **positive** contribution raises the model's score and a **negative** one lowers it. These show how the model calculated its answer. They do not prove that a value causes a disease.
+**1. Uncertainty-Aware Prediction**
 
-## Medical reference ranges
+Develop mechanisms to identify uncertain predictions and flag cases that require further assessment.
 
-These are general references and are separate from the model's prediction.
+**2. Cross-Disease Risk Analysis**
 
-**Kidney (eGFR, mL/min/1.73 m²):** G1 ≥90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 <15
+Investigate shared clinical patterns and relationships between different chronic conditions.
 
-**Urine ACR (mg/g):** A1 <30, A2 30–300, A3 >300
+**3. Advanced Explainable AI**
 
-CKD needs a problem lasting at least 3 months. eGFR alone does not confirm it.
+Explore SHAP and other explainability techniques to improve the interpretation of model predictions.
 
-| Test | Normal | Prediabetes | Diabetes |
-|---|---|---|---|
-| HbA1c | below 5.7% | 5.7–6.4% | 6.5% or more |
-| Fasting glucose (mg/dL) | below 100 | 100–125 | 126 or more |
+**4. Model Generalization**
 
-**Heart:** blood pressure or cholesterol alone does not show heart disease. The model looks at several values together.
+Evaluate models using independent datasets to investigate their ability to generalize beyond the original training data.
 
-## Deploy on Vercel
+**5. Advanced Predictive Models**
 
-1. Import the GitHub repository into Vercel.
-2. Deploy from the repository root.
+Investigate ensemble learning and other advanced machine learning approaches.
 
-The repository includes `vercel.json`, `requirements.txt` and `api/index.py`. Requests to `/api/v1/*` go to FastAPI, so no separate backend server is needed.
+**6. Clinical Validation**
 
-## License
+Explore validation requirements in collaboration with qualified healthcare professionals.
 
-No license has been added yet.
+---
+
+## 🛠️ 10. Technology Stack
+
+**Core Development**
+- Python
+- FastAPI
+- Scikit-learn
+
+**Data Science**
+- Pandas
+- NumPy
+- Joblib
+
+**Frontend Development**
+- HTML
+- CSS
+- JavaScript
+
+**Deployment**
+- Vercel
+
+---
+
+## ⚠️ 11. Research Disclaimer
+
+Diagnova AI is an experimental machine learning research project intended for educational and research purposes.
+
+The platform does not provide medical diagnoses, and its predictions should not replace professional medical advice, clinical investigations, or treatment decisions.
+
+Model-generated probabilities and risk categories are experimental outputs and are not necessarily clinically calibrated.
+
+Always consult qualified healthcare professionals regarding medical concerns.
+
+---
+
+## 👩‍💻 Project Information
+
+| Category | Details |
+|---|---|
+| Project Name | Diagnova AI |
+| Domain | Healthcare Artificial Intelligence |
+| Research Area | Machine Learning and Explainable AI |
+| Application | Multi-Disease Risk Assessment |
+| Disease Categories | CKD, Diabetes, Cardiovascular Disease |
+| Development Language | Python |
+| Framework | FastAPI and Scikit-learn |
+
+---
+
+<p align="center">
+
+**Diagnova AI**
+
+*Making Machine Learning Predictions More Interpretable in Healthcare.*
+
+</p>
