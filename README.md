@@ -1,4 +1,4 @@
-Diagnova AI – Multi-Disease Risk Assessment Using Machine Learning
+MediNex AI – Multi-Disease Risk Assessment Using Machine Learning
 
  1. Problem Statement
 
